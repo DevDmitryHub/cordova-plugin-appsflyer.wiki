@@ -1,5 +1,3 @@
-## Manual installation
-
 1\. Add the following xml code to your `config.xml` in the root directory of your `www` folder for the register extension:
 
 ```xml
