@@ -1,5 +1,3 @@
-## Usage:
-
 :registered: **You can find original usages on the author's page (https://github.com/AppsFlyerSDK/PhoneGap)** 
 
 #### 1\. Set your App_ID (iOS only), Dev_Key and enable AppsFlyer to detect installations, sessions (app opens), and updates.  
