@@ -1,0 +1,1 @@
+&copy; cordova-plugin-appsflyer
