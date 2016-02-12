@@ -4,8 +4,11 @@
 
 #### Build error. Check dependencies.
 Integrated AppsFlyer SDK has restrictions for iOS archs (armv7, arm64, **not** _armv7s_)
-- Won't fix
+- :wrench: Fixed since plugin version v.3.3.3
 - :hammer: Workaround: fix xcode project for exclude _armv7s_ architecture from valid list or patch cordova for exclude it arch from generated xcode files.
+
+Also you can get this error using plugin v.3.3.2. It happened after update binary AF-iOS-SDK and was fixed.
+- :package: You should update it to v.3.3.3
 
 #### Missing install data for iOS
 Missing install conversion data after Non-organic installs for iOS.
