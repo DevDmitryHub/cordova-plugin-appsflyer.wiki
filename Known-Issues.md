@@ -13,5 +13,7 @@ Also you can get this error using plugin v.3.3.2. It happened after update binar
 #### Missing install data for iOS
 Missing install conversion data after Non-organic installs for iOS.
 - Fixed in the AppsFlyer iOS SDK v.4.3.7.
-- :wrench: Resolution: update plugin version to v.3.3.2 with updated sdk.
+- :wrench: Resolution: update plugin version to v.3.3.3 with updated sdk.
 - :hammer: Workaround: use pulic REST API from AppsFlyer.
+
+:warning: After our tests updated iOS SDK v.4.3.7 is raw yet and don't allow receive install parameters. I guess that 'onInstallDataLoaded' event doesn't fire anymore. So best solution right now is a downgrade plugin version to v.3.3.1 and expect final solution from AppsFlyer.
