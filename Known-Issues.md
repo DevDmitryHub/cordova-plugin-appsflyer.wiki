@@ -16,4 +16,4 @@ Missing install conversion data after Non-organic installs for iOS.
 - :wrench: Resolution: update plugin version to v.3.3.3 with updated sdk.
 - :hammer: Workaround: use pulic REST API from AppsFlyer.
 
-:warning: After our tests updated iOS SDK v.4.3.7 is raw yet and doesn't allow receive install parameters. I guess that 'onInstallDataLoaded' event isn't fired anymore. So best solution right now is a downgrade plugin version to v.3.3.1 and expect final solution from AppsFlyer.
+:warning: After our tests updated iOS SDK v.4.3.7 is raw yet and doesn't allow receive install parameters. I guess that 'onInstallDataLoaded' event isn't fired anymore. So the best solution right now is a downgrade plugin version to v.3.3.1 and expect the final solution from AppsFlyer.
