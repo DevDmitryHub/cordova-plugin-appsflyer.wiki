@@ -1,5 +1,3 @@
-## API Methods
-
 **`initSdk(options): void`**
 Initialize the SDK.
 
