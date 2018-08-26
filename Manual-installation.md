@@ -20,6 +20,14 @@
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.READ_PHONE_STATE" />
 ```
+Inside the `<aplication>` tag,  add the following receiver:
+```xml
+<receiver android:exported="true" android:name="com.appsflyer.MultipleInstallBroadcastReceiver">
+    <intent-filter>
+        <action android:name="com.android.vending.INSTALL_REFERRER" />
+    </intent-filter>
+</receiver>
+```
 
 3\. Copy appsflyer.js to `www/js/plugins` and reference it in `index.html`:
 
