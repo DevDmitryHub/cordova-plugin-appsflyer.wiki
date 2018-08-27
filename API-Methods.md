@@ -1,11 +1,11 @@
 ##### <a id="initSdk"> **`initSdk(options, onSuccess, onError): void`**
 
-Initialize the SDK.
+initialize the SDK.
 
 | parameter   | type                        | description  |
 | ----------- |-----------------------------|--------------|
 | `options`   | `Object`                    |   SDK configuration           |
-| `onSuccess` | `(message: string)=>void` | Success callback - called after successfull SDK initialization. (optional)|
+| `onSuccess` | `(message: string)=>void` | Success callback - called after successful SDK initialization. (optional)|
 | `onError`   | `(message: string)=>void` | Error callback - called when error occurs during initialization. (optional)|
 
 **`options`**
@@ -15,13 +15,35 @@ Initialize the SDK.
 | `devKey`   |`string` |         |   [Appsflyer Dev key](https://support.appsflyer.com/hc/en-us/articles/207032126-AppsFlyer-SDK-Integration-Android)    |
 | `appId`    |`string` |        | [Apple Application ID](https://support.appsflyer.com/hc/en-us/articles/207032066-AppsFlyer-SDK-Integration-iOS) (for iOS only) |
 | `isDebug`  |`boolean`| `false` | debug mode (optional)|
+| `collectIMEI`   | `boolean` | `false` |opt-out of collection of IMEI |
+| `collectAndroidID`   | `boolean` | `false` |opt-out of collection of collectAndroidID |
 | `onInstallConversionDataListener`  |`boolean`| `false` | Accessing AppsFlyer Attribution / Conversion Data from the SDK (Deferred Deeplinking). Read more: [Android](http://support.appsflyer.com/entries/69796693-Accessing-AppsFlyer-Attribution-Conversion-Data-from-the-SDK-Deferred-Deep-linking-), [iOS](http://support.appsflyer.com/entries/22904293-Testing-AppsFlyer-iOS-SDK-Integration-Before-Submitting-to-the-App-Store-). AppsFlyer plugin will return attribution data in `onSuccess` callback. 
 
 *Example:*
 
 ```javascript
 var onSuccess = function(result) {
-     //handle result
+  //handle result
+  /*
+  {
+  "status": "success",
+  "type": "onInstallConversionDataLoaded",
+  "data": {
+    "af_dp": "https://ionic.fess.onelink.me",
+    "af_click_lookback": "7d",
+    "install_time": "2018-07-05 08:06:50.828",
+    "cost_cents_USD": "0",
+    "iscache": "true",
+    "media_source": "someMedia",
+    "click_time": "2018-07-05 08:06:02.956",
+    "orig_cost": "0.0",
+    "campaign": "boo",
+    "key": "val",
+    "af_status": "Non-organic",
+    "is_first_launch": "false"
+  }
+}
+*/   
 };
 
 function onError(err) {
@@ -40,6 +62,7 @@ window.plugins.appsFlyer.initSdk(options, onSuccess, onError);
 
 ##### <a id="trackEvent"> **`trackEvent(eventName, eventValues): void`** (optional)
 
+
 - These in-app events help you track how loyal users discover your app, and attribute them to specific 
 campaigns/media-sources. Please take the time define the event/s you want to measure to allow you 
 to track ROI (Return on Investment) and LTV (Lifetime Value).
@@ -48,7 +71,7 @@ to track ROI (Return on Investment) and LTV (Lifetime Value).
 
 | parameter   | type                        | description |
 | ----------- |-----------------------------|--------------|
-| `eventName` | `String`                    | custom event name, is presented in your dashboard.  See the Event list [HERE](https://github.com/AppsFlyerSDK/cordova-plugin-appsflyer-sdk/blob/master/platform/ios/AppsFlyerTracker.h)  |
+| `eventName` | `String`                    | custom event name, is presented in your dashboard.  See the Event list [HERE](https://github.com/AppsFlyerSDK/cordova-plugin-appsflyer-sdk/blob/master/src/ios/AppsFlyerTracker.h)  |
 | `eventValue` | `Object`                    | event details |
 
 *Example:*
@@ -62,8 +85,21 @@ var eventValues = {
            };
 window.plugins.appsFlyer.trackEvent(eventName, eventValues);
 ```
+---
+
+##### <a id="deviceTrackingDisabled"> **`deviceTrackingDisabled(bool): void`**
+**End User Opt-Out (Optional)** 
+AppsFlyer provides you a method to opt‐out specific users from AppsFlyer analytics. This method complies with the latest privacy requirements and complies with Facebook data and privacy policies. Default is FALSE, meaning tracking is enabled by default.
+
+*Examples:*
+
+```javascript
+window.plugins.appsFlyer.setDeviceTrackingDisabled(true);
+```
+---
 
 ##### <a id="setCurrencyCode"> **`setCurrencyCode(currencyId): void`**
+
 
 | parameter   | type                  | Default     | description |
 | ----------- |-----------------------|-------------|-------------|
@@ -95,28 +131,99 @@ Setting your own Custom ID enables you to cross-reference your own unique ID wit
 ```javascript
 window.plugins.appsFlyer.setAppUserId(userId);
 ```
+
 ---
 
 
-##### <a id="setGCMProjectID"> **`setGCMProjectID(GCMProjectNumber): void`**
+##### <a id="stopTracking"> **`stopTracking(isStopTracking): void`**
 
-AppsFlyer requires a Google Project Number to enable uninstall tracking.
-<a href="https://support.appsflyer.com/hc/en-us/articles/208004986-Android-Uninstall-Tracking">More Information</a>
+
+Setting your own Custom ID enables you to cross-reference your own unique ID with AppsFlyer’s user ID and the other devices’ IDs. This ID is available in AppsFlyer CSV reports along with postbacks APIs for cross-referencing with you internal IDs.
+ 
+**Note:** The ID must be set during the first launch of the app at the SDK initialization. The best practice is to call this API during the `deviceready` event, where possible.
 
 
 | parameter   | type                        | description |
 | ----------- |-----------------------------|--------------|
-| `GCMProjectNumber`   | `String`                      | |
+| `isStopTracking`   | `boolean`                      |In some extreme cases you might want to shut down all SDK tracking due to legal and privacy compliance. This can be achieved with the isStopTracking API. Once this API is invoked, our SDK will no longer communicate with our servers and stop functioning. |
+
+*Example:*
+
+```javascript
+window.plugins.appsFlyer.stopTracking(true);
+```
+
+In any event, the SDK can be reactivated by calling the same API, but to pass false.
+
+---
 
 
-##### <a id="registerUninstall"> **`registerUninstall(token): void`** 
+##### <a id="registerOnAppOpenAttribution"> **`registerOnAppOpenAttribution(onSuccess, onError): void`**
+
+
+
+
+| parameter   | type                        | description |
+| ----------- |-----------------------------|--------------|
+| `onSuccess` | `(message: stringifed JSON)=>void` | Success callback - called after receiving data on App Open Attribution.|
+| `onError`   | `(message: stringifed JSON)=>void` | Error callback - called when error occurs.|
+
+*Example:*
+
+```javascript
+window.plugins.appsFlyer.registerOnAppOpenAttribution(function        
+   onAppOpenAttributionSuccess(res){
+     /*
+     {
+    "data": {
+      "af_deeplink": "true",
+      "campaign": "boo",
+      "key": "val",
+      "media_source": "someMedia",
+      "install_time": "2018-07-12 13:20:19",
+      "af_status": "Non-organic",
+      "path": "",
+      "scheme": "https",
+      "host": "ionic.fess.onelink.me"
+    },
+    "type": "onAppOpenAttribution",
+    "status": "success"
+  }
+     */
+   }, 
+   function onAppOpenAttributionError(err){
+    //...
+ });
+```
+
+---
+
+
+##### <a id="enableUninstallTracking"> **`enableUninstallTracking(token, onSuccess, onError): void`** 
 
 Enables app uninstall tracking.
 <a href="https://support.appsflyer.com/hc/en-us/articles/211211963-iOS-Uninstall-Tracking">More Information</a>
 
 | parameter   | type                        | description |
 | ----------- |-----------------------------|--------------|
-| `token`   | `String`                      | |
+| `FCM/GCM ProjectNumber`   | `String`    | GCM/FCM ProjectNumber |
+| `onSuccess` | `(message: string)=>void` | Success callback - called after successful register uninstall. (optional)|
+| `onError`   | `(message: string)=>void` | Error callback - called when error occurs during register uninstall. (optional)|
+
+
+---
+
+
+
+##### <a id="updateServerUninstallToken"> **`updateServerUninstallToken("token"): void`** 
+
+Allows to pass GCM/FCM Tokens that where collected by third party plugins to the AppsFlyer server.
+Can be used for Uninstall Tracking.
+
+
+| parameter   | type                        | description |
+| ----------- |-----------------------------|--------------|
+| `token`   | `String`                      | GCM/FCM Token|
 
 
 ---
@@ -142,3 +249,101 @@ window.plugins.appsFlyer.getAppsFlyerUID(getUserIdCallbackFn);
 | ----------- |-----------------------------|--------------|
 | `getUserIdCallbackFn` | `() => void`                | Success callback |
 
+
+---
+
+##### <a id="setAppInviteOneLinkID"> **`setAppInviteOneLinkID(OneLinkID): void`**  (User Invite / Cross Promotion)
+
+Set AppsFlyer’s OneLink ID. Setting a valid OneLink ID will result in shortened User Invite links, when one is generated. The OneLink ID can be obtained on the AppsFlyer Dashboard.
+
+*Example:*
+```javascript
+window.plugins.appsFlyer.setAppInviteOneLinkID("Ab1C");
+```
+
+| parameter   | type                        | description |
+| ----------- |-----------------------------|--------------|
+| `OneLinkID` | `String`                    | OneLink ID |
+
+
+---
+
+##### <a id="generateInviteLink"> **`generateInviteLink(options, onSuccess, onError): void`**  (User Invite)
+
+Allowing your existing users to invite their friends and contacts as new users to your app can be a key growth factor for your app. AppsFlyer allows you to track and attribute new installs originating from user invites within your app.
+
+*Example:*
+```javascript
+var inviteOptions {
+  channel: "gmail",
+  campaign: "myCampaign",
+  customerID: "1234",
+  
+  userParams {
+    myParam : "newUser",
+    anotherParam : "fromWeb",
+    amount : 1
+  }
+};
+
+var onInviteLinkSuccess = function(link) {
+  console.log(link); // Handle Generated Link Here
+}
+
+function onInviteLinkError(err) {
+  console.log(err);
+}
+
+window.plugins.appsFlyer.generateInviteLink(inviteOptions, onInviteLinkSuccess, onInviteLinkError);
+```
+
+| parameter   | type                        | description |
+| ----------- |-----------------------------|--------------|
+| `inviteOptions` | `Object`                    |Parameters for Invite link  |
+| `onInviteLinkSuccess` | `() => void`                | Success callback (generated link) |
+| `onInviteLinkError` | `() => void`                | Error callback |
+
+A complete list of supported parameters is available <a href="https://support.appsflyer.com/hc/en-us/articles/115004480866-User-Invite-Tracking">here</a>.
+Custom parameters can be passed using a `userParams{}` nested object, as in the example above.
+
+---
+
+##### <a id="trackCrossPromotionImpression"> **`trackCrossPromotionImpression("appID", "campaign"): void`**  (Cross Promotion)
+
+Use this call to track an impression use the following API call. Make sure to use the promoted App ID as it appears within the AppsFlyer dashboard.
+
+*Example:*
+```javascript
+window.plugins.appsFlyer.trackCrossPromotionImpression("com.myandroid.app", "myCampaign");
+```
+
+| parameter   | type                        | description |
+| ----------- |-----------------------------|--------------|
+| `appID` | `String`                    | Promoted Application ID |
+| `campaign` | `String`                    | Promoted Campaign |
+
+For more details about Cross-Promotion tracking please see <a href="https://support.appsflyer.com/hc/en-us/articles/115004481946-Cross-Promotion-Tracking">here</a>.
+
+---
+
+##### <a id="trackAndOpenStore"> **`trackAndOpenStore("appID","campaign", options): void`**  (Cross Promotion)
+
+Use this call to track the click and launch the app store's app page (via Browser)
+
+*Example:*
+```javascript
+var crossPromOptions {
+  customerID: "1234",
+  myCustomParameter: "newUser"
+};
+
+window.plugins.appsFlyer.trackAndOpenStore("com.myandroid.app", "myCampaign", crossPromOptions);
+```
+
+| parameter   | type                        | description |
+| ----------- |-----------------------------|--------------|
+| `appID` | `String`                    | Promoted Application ID |
+| `campaign` | `String`                    | Promoted Campaign |
+| `options` | `Object`                    | Additional Parameters to track |
+
+For more details about Cross-Promotion tracking please see <a href="https://support.appsflyer.com/hc/en-us/articles/115004481946-Cross-Promotion-Tracking">here</a>.
